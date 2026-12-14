@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Janu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #f8cdda 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 12px;
+            color: #4a2c35;
+            position: relative;
+        }
+
+        body.opened {
+            align-items: flex-start;
+        }
+
+        /* Floating Hearts & Hugs/Kisses Background */
+        .hearts-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 25;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -28px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            will-change: transform, opacity;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.95); opacity: 0.9; }
+            100% { transform: translateY(-112vh) scale(1.45); opacity: 0; }
+        }
+
+        /* Gift Intro Screen */
+        #intro-screen {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 36px 24px;
+            border-radius: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 15px 35px rgba(214, 104, 128, 0.25);
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.6s ease;
+        }
+
+        .gift-box {
+            font-size: clamp(70px, 20vw, 90px);
+            cursor: pointer;
+            display: inline-block;
+            animation: bounce 1.5s infinite;
+            transition: transform 0.25s;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .gift-box:active {
+            transform: scale(0.92);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        #intro-screen h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.3rem, 9vw, 2.9rem);
+            color: #b73253;
+            margin-top: 12px;
+        }
+
+        #intro-screen p {
+            font-size: clamp(0.88rem, 3.6vw, 0.96rem);
+            color: #6d3b47;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* Main Birthday Card */
+        #main-content {
+            display: none;
+            z-index: 10;
+            width: 100%;
+            max-width: 780px;
+            margin: 10px auto 24px auto;
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 20px 50px rgba(183, 50, 83, 0.2);
+            padding: 32px 24px;
+            text-align: center;
+            animation: fadeIn 0.9s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 10vw, 3.6rem);
+            color: #b73253;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.85);
+            line-height: 1.18;
+        }
+
+        .subtitle {
+            font-size: clamp(0.76rem, 3vw, 0.95rem);
+            font-weight: 600;
+            color: #8c2d46;
+            letter-spacing: 0.8px;
+            margin: 6px 0 12px 0;
+            text-transform: uppercase;
+        }
+
+        .tap-hint {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.78);
+            color: #b73253;
+            font-size: clamp(0.76rem, 3.2vw, 0.85rem);
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(214, 90, 120, 0.25);
+            box-shadow: 0 3px 10px rgba(183, 50, 83, 0.12);
+        }
+
+        /* 3D Flip Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 10px 0 28px 0;
+        }
+
+        .flip-photo-card {
+            height: 262px;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+            touch-action: manipulation;
+        }
+
+        .flip-photo-card:nth-child(1) .flip-photo-inner { transform: rotate(-2deg); }
+        .flip-photo-card:nth-child(2) .flip-photo-inner { transform: rotate(1.8deg); }
+        .flip-photo-card:nth-child(3) .flip-photo-inner { transform: rotate(-1.8deg); }
+
+        .flip-photo-card.flipped:nth-child(1) .flip-photo-inner,
+        .flip-photo-card.flipped:nth-child(2) .flip-photo-inner,
+        .flip-photo-card.flipped:nth-child(3) .flip-photo-inner {
+            transform: rotateY(180deg) rotate(0deg);
+            -webkit-transform: rotateY(180deg) rotate(0deg);
+        }
+
+        .flip-photo-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .photo-front, .photo-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        }
+
+        .photo-front {
+            background: #fff;
+            padding: 8px 8px 12px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
+        }
+
+        .photo-front img {
+            width: 100%;
+            height: 186px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo-caption {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.35rem;
+            color: #b73253;
+            margin-top: 4px;
+            line-height: 1.1;
+        }
+
+        .card-flip-note {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #9e475d;
+            margin-top: 2px;
+        }
+
+        .photo-back {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe3ec 100%);
+            border: 2px solid #f7a8b8;
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .photo-back .back-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .photo-back p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #5c2735;
+            font-weight: 500;
+        }
+
+        .photo-back span {
+            font-size: 0.74rem;
+            color: #b73253;
+            margin-top: 12px;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        /* 3 Mini Flip Cards: Reasons & Wishes */
+        .section-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 8vw, 2.4rem);
+            color: #b73253;
+            margin: 6px 0 4px 0;
+        }
+
+        .section-subhint {
+            font-size: 0.78rem;
+            color: #7d3f50;
+            margin-bottom: 14px;
+        }
+
+        .mini-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .mini-card {
+            height: 148px;
+            cursor: pointer;
+            user-select: none;
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+            touch-action: manipulation;
+        }
+
+        .mini-card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .mini-card.flipped .mini-card-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        .mini-front, .mini-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 18px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(183, 50, 83, 0.12);
+        }
+
+        .mini-front {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,228,236,0.92));
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
+        }
+
+        .mini-front .emoji {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .mini-front h4 {
+            font-size: 0.95rem;
+            color: #b73253;
+            font-weight: 600;
+        }
+
+        .mini-front small {
+            font-size: 0.74rem;
+            color: #8c4a5b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .mini-back {
+            background: linear-gradient(135deg, #d65a78, #b73253);
+            color: #fff;
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        .mini-back p {
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        /* Romantic Message Box */
+        .message-box {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 22px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #d65a78;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow-wrap: break-word;
+        }
+
+        .message-box p {
+            font-size: clamp(0.88rem, 3.6vw, 0.96rem);
+            line-height: 1.78;
+            color: #4a2c35;
+            margin-bottom: 12px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #b73253;
+            text-align: right;
+            font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+        }
+
+        /* Interactive Cake Section */
+        .cake-section {
+            margin-top: 20px;
+            padding: 20px 16px;
+            background: rgba(255, 255, 255, 0.48);
+            border-radius: 20px;
+        }
+
+        .cake-emoji {
+            font-size: 64px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.25s;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .cake-emoji:active {
+            transform: scale(0.9);
+        }
+
+        #cake-text {
+            font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+            margin-top: 8px;
+            color: #6d3b47;
+            line-height: 1.5;
+        }
+
+        .btn-celebrate {
+            margin-top: 14px;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #d65a78, #b73253);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(183, 50, 83, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-celebrate:active {
+            transform: scale(0.96);
+        }
+
+        /* End Virtual Hug / Kiss Section */
+        .hug-kiss-section {
+            margin-top: 20px;
+            padding: 22px 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 224, 234, 0.72));
+            border-radius: 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 25px rgba(183, 50, 83, 0.12);
+        }
+
+        .hug-kiss-section h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.9rem, 7.5vw, 2.3rem);
+            color: #b73253;
+            margin-bottom: 6px;
+        }
+
+        .hug-kiss-section > p {
+            font-size: clamp(0.82rem, 3.4vw, 0.9rem);
+            color: #6d3b47;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .btn-hug-kiss {
+            padding: 13px 26px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #e05279, #a82246);
+            color: #fff;
+            font-size: clamp(0.9rem, 3.6vw, 1rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(168, 34, 70, 0.32);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-hug-kiss:active {
+            transform: scale(0.95);
+        }
+
+        .hug-reply-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px 14px;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 16px;
+            border: 1px solid #f5b3c4;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .hug-reply-box > p {
+            font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+            color: #572332;
+            font-weight: 500;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        .sms-options-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #8c2d46;
+            margin-bottom: 8px;
+        }
+
+        .sms-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sms-option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1.5px solid #f2b6c6;
+            background: #fff8fa;
+            color: #5c2735;
+            font-size: clamp(0.8rem, 3.3vw, 0.86rem);
+            font-weight: 500;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .sms-option-btn.active {
+            background: #ffe3ec;
+            border-color: #c83e63;
+            color: #9e1e42;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(200, 62, 99, 0.14);
+        }
+
+        .selected-sms-preview {
+            font-size: 0.76rem;
+            color: #6d3b47;
+            background: rgba(255, 232, 240, 0.75);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            word-break: break-word;
+        }
+
+        .btn-whatsapp-reply {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 50px;
+            background: #25D366;
+            color: #fff;
+            font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+            transition: transform 0.22s ease;
+        }
+
+        .btn-whatsapp-reply:active {
+            transform: scale(0.96);
+        }
+
+        /* Tablet & Mobile Screens */
+        @media (max-width: 720px) {
+            body {
+                padding: 14px 10px;
+            }
+
+            #main-content {
+                padding: 24px 16px;
+                border-radius: 24px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 310px;
+                margin: 12px auto 26px auto;
+            }
+
+            .flip-photo-card {
+                height: 325px;
+            }
+
+            .flip-photo-card:nth-child(1) .flip-photo-inner { transform: rotate(-1.2deg); }
+            .flip-photo-card:nth-child(2) .flip-photo-inner { transform: rotate(1.2deg); }
+            .flip-photo-card:nth-child(3) .flip-photo-inner { transform: rotate(-1.2deg); }
+
+            .photo-front img {
+                height: 248px;
+            }
+
+            .photo-back p {
+                font-size: 0.94rem;
+                padding: 0 6px;
+            }
+
+            .mini-cards-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                max-width: 330px;
+                margin: 0 auto 24px auto;
+            }
+
+            .mini-card {
+                height: 136px;
+            }
+
+            .mini-back p {
+                font-size: 0.9rem;
+            }
+
+            .message-box {
+                padding: 18px 16px;
+            }
+        }
+
+        /* Small Mobile Screens (e.g. 360px phones) */
+        @media (max-width: 380px) {
+            #main-content {
+                padding: 20px 12px;
+            }
+
+            .flip-photo-card {
+                height: 300px;
+            }
+
+            .photo-front img {
+                height: 224px;
+            }
+
+            .btn-celebrate, .btn-hug-kiss, .btn-whatsapp-reply {
+                width: 100%;
+                max-width: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Step 1: Surprise Gift Screen -->
+    <div id="intro-screen">
+        <div class="gift-box" onclick="openSurprise()">🎁</div>
+        <h2>For My Janu...</h2>
+        <p>Tap the gift box to open your birthday surprise ✨</p>
+    </div>
+
+    <!-- Step 2: Main Birthday Surprise -->
+    <div id="main-content">
+        <h1 class="title">Happy Birthday, Janu! ❤️</h1>
+        <p class="subtitle">To My Future Wife & Forever Happiness</p>
+        <div class="tap-hint">✨ Tap any picture to flip & read a secret message ✨</div>
+
+        <!-- 3D Flip Photo Gallery -->
+        <div class="gallery">
+            <!-- Photo 1 -->
+            <div class="flip-photo-card" onclick="flipCard(this)">
+                <div class="flip-photo-inner">
+                    <div class="photo-front">
+                        <img src="pic1.jpg" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='IMG-20261102-WA0023.jpg';}else{this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80';}" alt="Memory 1">
+                        <div class="photo-caption">My Queen 👑</div>
+                        <div class="card-flip-note">Tap picture to flip ↻</div>
+                    </div>
+                    <div class="photo-back">
+                        <div class="back-icon">👑</div>
+                        <p>"Aapki yeh saadgi aur masoomiyat meri duniya ki sabse khoobsurat cheez hai. You rule my heart forever!"</p>
+                        <span>Tap to flip back to picture ↻</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="flip-photo-card" onclick="flipCard(this)">
+                <div class="flip-photo-inner">
+                    <div class="photo-front">
+                        <img src="pic2.jpg" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='IMG-20261123-WA0007.jpg';}else{this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80';}" alt="Memory 2">
+                        <div class="photo-caption">Purest Soul ✨</div>
+                        <div class="card-flip-note">Tap picture to flip ↻</div>
+                    </div>
+                    <div class="photo-back">
+                        <div class="back-icon">💖</div>
+                        <p>"Jab bhi aap muskurati hain, mera har gham aur thakan ek pal mein door ho jati hai. Always keep smiling, Janu!"</p>
+                        <span>Tap to flip back to picture ↻</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="flip-photo-card" onclick="flipCard(this)">
+                <div class="flip-photo-inner">
+                    <div class="photo-front">
+                        <img src="pic3.jpg" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='IMG-20261206-WA0003.jpg';}else{this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80';}" alt="Memory 3">
+                        <div class="photo-caption">Forever Mine 💕</div>
+                        <div class="card-flip-note">Tap picture to flip ↻</div>
+                    </div>
+                    <div class="photo-back">
+                        <div class="back-icon">💍</div>
+                        <p>"Meri har dua mein sirf aapka naam hai. Bahut jald humari har birthday ek saath aur ek hi ghar mein manegi!"</p>
+                        <span>Tap to flip back to picture ↻</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Mini Flip Cards: Wishes & Reasons -->
+        <h3 class="section-heading">3 Little Secrets For You 💌</h3>
+        <p class="section-subhint">Tap each card below to flip it over</p>
+        <div class="mini-cards-grid">
+            <div class="mini-card" onclick="flipCard(this)">
+                <div class="mini-card-inner">
+                    <div class="mini-front">
+                        <div class="emoji">🌹</div>
+                        <h4>Reason #1</h4>
+                        <small>Tap to flip ↻</small>
+                    </div>
+                    <div class="mini-back">
+                        <p>Aapka pyar aur care mujhe har din ek behtar insaan banne ki himmat deta hai. ❤️</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-card" onclick="flipCard(this)">
+                <div class="mini-card-inner">
+                    <div class="mini-front">
+                        <div class="emoji">✨</div>
+                        <h4>Birthday Wish</h4>
+                        <small>Tap to flip ↻</small>
+                    </div>
+                    <div class="mini-back">
+                        <p>Allah aapko har khushi, sehat aur kamyabi de—aur aapki har jaiz khwahish poori kare. Ameen! 🤲</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-card" onclick="flipCard(this)">
+                <div class="mini-card-inner">
+                    <div class="mini-front">
+                        <div class="emoji">💞</div>
+                        <h4>My Promise</h4>
+                        <small>Tap to flip ↻</small>
+                    </div>
+                    <div class="mini-back">
+                        <p>Zindagi ke har mod par main hamesha aapka haath thaam kar aapke saath khada rahunga. 🤝</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Romantic Birthday SMS / Note -->
+        <div class="message-box">
+            <p><strong>Meri Pyari Janu,</strong></p>
+            <p>
+                Aaj ka din mere liye duniya ka sabse khoobsurat din hai, kyunki aaj meri zindagi ki sabse pyari khushi is duniya mein aayi thi. Jab se aap meri zindagi ka hissa bani hain, har din pehle se zyada roshan aur khoobsurat lagne laga hai.
+            </p>
+            <p>
+                Aap sirf meri hone wali biwi nahi, balke meri har dua ka sabse pyara jawab hain. I can't wait to celebrate every upcoming birthday with you by my side forever!
+            </p>
+            <p>Happy Birthday Once Again, Meri Jaan! ❤️ — Yours Forever</p>
+        </div>
+
+        <!-- Interactive Cake & Celebration -->
+        <div class="cake-section">
+            <div class="cake-emoji" id="cake" onclick="blowCandle()">🎂</div>
+            <p id="cake-text">
+                Make a wish & tap the cake to blow the candles! ✨
+            </p>
+            <button class="btn-celebrate" onclick="launchConfetti()">Celebrate Again 🎉</button>
+        </div>
+
+        <!-- End Virtual Hug / Kiss Section -->
+        <div class="hug-kiss-section">
+            <h3>One Last Surprise For Me? 🤗😘</h3>
+            <p>Tap below to send a virtual hug & kiss straight to my heart!</p>
+            <button class="btn-hug-kiss" onclick="sendVirtualHugKiss()">Send Me a Virtual Hug / Kiss 🤗😘</button>
+
+            <div class="hug-reply-box" id="hug-reply-box">
+                <p id="hug-reply-text">
+                    🤗😘 <strong>Hug & Kiss Received!</strong> Dil khush kar diya aapne, Janu! Aapki ek muskurahat meri poori duniya hai. ❤️
+                </p>
+
+                <div class="sms-options-label">Pick a message to send me on WhatsApp:</div>
+                <div class="sms-options-list" id="sms-options-list">
+                    <button type="button" class="sms-option-btn active" onclick="selectWhatsAppMessage(this, 'Thank you Janu, I loved the surprise! ❤️')">
+                        1. "Thank you Janu, I loved the surprise! ❤️"
+                    </button>
+                    <button type="button" class="sms-option-btn" onclick="selectWhatsAppMessage(this, 'Happy Birthday to my world! ❤️')">
+                        2. "Happy Birthday to my world! ❤️"
+                    </button>
+                    <button type="button" class="sms-option-btn" onclick="selectWhatsAppMessage(this, 'Best surprise ever, love you! 😘')">
+                        3. "Best surprise ever, love you! 😘"
+                    </button>
+                </div>
+
+                <div class="selected-sms-preview" id="selected-sms-preview">
+                    Selected SMS: <strong>Thank you Janu, I loved the surprise! ❤️</strong>
+                </div>
+
+                <a class="btn-whatsapp-reply" id="whatsapp-reply-link" href="https://wa.me/923054122965?text=Thank%20you%20Janu%2C%20I%20loved%20the%20surprise!%20%E2%9D%A4%EF%B8%8F" target="_blank" rel="noopener noreferrer">
+                    💬 Send Reply on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        const whatsappNumber = '923054122965';
+
+        // Update WhatsApp Link & Preview when an SMS option is picked
+        function selectWhatsAppMessage(btnElement, messageText) {
+            const allBtns = document.querySelectorAll('.sms-option-btn');
+            allBtns.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const preview = document.getElementById('selected-sms-preview');
+            preview.innerHTML = 'Selected SMS: <strong>' + messageText + '</strong>';
+
+            const waLink = document.getElementById('whatsapp-reply-link');
+            waLink.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(messageText);
+
+            confetti({
+                particleCount: window.innerWidth < 600 ? 15 : 22,
+                spread: 45,
+                origin: { y: 0.78 },
+                colors: ['#ff69b4', '#ffd700', '#ffffff']
+            });
+        }
+
+        // Spawn Floating Emoji (Hearts or Hugs & Kisses)
+        function spawnFloatingEmoji(symbols, minSize = 15, maxSize = 26, durationMin = 3.2, durationMax = 5.5) {
+            const container = document.getElementById('hearts');
+            const item = document.createElement('div');
+            item.classList.add('heart');
+            item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            item.style.left = (Math.random() * 90 + 5) + 'vw';
+            const dur = Math.random() * (durationMax - durationMin) + durationMin;
+            item.style.animationDuration = dur + 's';
+            item.style.fontSize = (Math.random() * (maxSize - minSize) + minSize) + 'px';
+            container.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, (dur + 0.3) * 1000);
+        }
+
+        // Flip Card Function with subtle confetti burst
+        function flipCard(cardElement) {
+            cardElement.classList.toggle('flipped');
+            if (cardElement.classList.contains('flipped')) {
+                confetti({
+                    particleCount: window.innerWidth < 600 ? 18 : 28,
+                    spread: 55,
+                    origin: { y: 0.55 },
+                    colors: ['#ff69b4', '#ffd700', '#ffffff']
+                });
+            }
+        }
+
+        // Generate Floating Hearts Background (Optimized for Mobile)
+        function createHearts() {
+            const heartSymbols = ['❤️', '💖', '💕', '🌸', '✨'];
+            const intervalMs = window.innerWidth < 600 ? 680 : 440;
+
+            setInterval(() => {
+                spawnFloatingEmoji(heartSymbols, 14, 24, 4.5, 7.5);
+            }, intervalMs);
+        }
+        createHearts();
+
+        // Virtual Hug / Kiss Burst + Sweet Reply + WhatsApp Link
+        function sendVirtualHugKiss() {
+            const hugKissSymbols = ['🤗', '😘', '💋', '❤️', '💖', '🥰'];
+            const burstCount = window.innerWidth < 600 ? 22 : 34;
+
+            for (let i = 0; i < burstCount; i++) {
+                setTimeout(() => {
+                    spawnFloatingEmoji(hugKissSymbols, 22, 34, 2.6, 4.4);
+                }, i * 65);
+            }
+
+            confetti({
+                particleCount: window.innerWidth < 600 ? 75 : 115,
+                spread: 80,
+                origin: { y: 0.72 },
+                colors: ['#ff4d79', '#ff9ebb', '#ffd700', '#ffffff', '#b73253']
+            });
+
+            const replyBox = document.getElementById('hug-reply-box');
+            const replyText = document.getElementById('hug-reply-text');
+            replyBox.style.display = 'block';
+            replyText.innerHTML = '🤗😘 <strong>Hug & Kiss Received!</strong> Dil khush kar diya aapne, Janu! Aapki ek muskurahat meri poori duniya hai. ❤️';
+            replyBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Play Soft Birthday Melody (Mobile Audio Safe)
+        function playBirthdayTune() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const notes = [
+                { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+                { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
+                { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.0 }
+            ];
+            let time = audioCtx.currentTime + 0.1;
+            notes.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(note.f, time);
+                gain.gain.setValueAtTime(0.14, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + note.d);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(time);
+                osc.stop(time + note.d);
+                time += note.d + 0.05;
+            });
+        }
+
+        // Launch Confetti
+        function launchConfetti() {
+            confetti({
+                particleCount: window.innerWidth < 600 ? 65 : 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ffb6c1', '#ffd700', '#ffffff', '#b73253']
+            });
+        }
+
+        // Open Gift Box
+        function openSurprise() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.body.classList.add('opened');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            launchConfetti();
+            playBirthdayTune();
+        }
+
+        // Interactive Cake Wish
+        function blowCandle() {
+            const cake = document.getElementById('cake');
+            const cakeText = document.getElementById('cake-text');
+            cake.innerText = '🍰';
+            cakeText.innerHTML = '<strong>Yay! May all your dreams come true, Janu! 💖</strong>';
+            launchConfetti();
+        }
+    </script>
+</body>
+</html>
