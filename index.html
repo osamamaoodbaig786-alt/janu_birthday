@@ -17,6 +17,7 @@
 
         html, body {
             width: 100%;
+            max-width: 100%;
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
@@ -24,12 +25,12 @@
         body {
             min-height: 100vh;
             min-height: 100dvh;
-            background: linear-gradient(135deg, #e5e7eb 0%, #cfd4dc 50%, #bcc2cc 100%);
+            background: linear-gradient(135deg, #d1d5db 0%, #b8bec7 50%, #9ca3af 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 16px 12px;
-            color: #2f343a;
+            color: #1f2937;
             position: relative;
         }
 
@@ -66,15 +67,15 @@
         #intro-screen {
             text-align: center;
             z-index: 10;
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            padding: 36px 24px;
-            border-radius: 28px;
-            border: 2px solid rgba(255, 255, 255, 0.72);
-            box-shadow: 0 15px 35px rgba(55, 65, 81, 0.16);
+            background: rgba(229, 231, 235, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 34px 20px;
+            border-radius: 26px;
+            border: 1.5px solid rgba(148, 163, 184, 0.65);
+            box-shadow: 0 14px 32px rgba(31, 41, 55, 0.18);
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
             transition: all 0.6s ease;
         }
 
@@ -100,13 +101,13 @@
         #intro-screen h2 {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.3rem, 9vw, 2.9rem);
-            color: #374151;
+            color: #1f2937;
             margin-top: 12px;
         }
 
         #intro-screen p {
             font-size: clamp(0.88rem, 3.6vw, 0.96rem);
-            color: #4b5563;
+            color: #374151;
             margin-top: 8px;
             line-height: 1.5;
         }
@@ -118,12 +119,12 @@
             width: 100%;
             max-width: 780px;
             margin: 10px auto 24px auto;
-            background: rgba(255, 255, 255, 0.52);
+            background: rgba(229, 231, 235, 0.84);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-radius: 28px;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 50px rgba(55, 65, 81, 0.16);
+            border: 1.5px solid rgba(148, 163, 184, 0.65);
+            box-shadow: 0 20px 50px rgba(31, 41, 55, 0.2);
             padding: 32px 24px;
             text-align: center;
             animation: fadeIn 0.9s ease forwards;
@@ -214,7 +215,7 @@
         }
 
         .photo-front {
-            background: #fff;
+            background: #f3f4f6;
             padding: 8px 8px 12px 8px;
             display: flex;
             flex-direction: column;
@@ -249,8 +250,8 @@
         }
 
         .photo-back {
-            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-            border: 2px solid #cbd5e1;
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            border: 2px solid #9ca3af;
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
             padding: 18px 14px;
@@ -338,12 +339,12 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 8px 20px rgba(55, 65, 81, 0.1);
+            box-shadow: 0 8px 20px rgba(55, 65, 81, 0.12);
         }
 
         .mini-front {
-            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(229,231,235,0.92));
-            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            background: linear-gradient(135deg, rgba(243,244,246,0.95), rgba(209,213,219,0.95));
+            border: 1.5px solid rgba(156, 163, 175, 0.6);
             transform: rotateY(0deg);
             -webkit-transform: rotateY(0deg);
             z-index: 2;
@@ -362,7 +363,7 @@
 
         .mini-front small {
             font-size: 0.74rem;
-            color: #6b7280;
+            color: #4b5563;
             margin-top: 4px;
             font-weight: 500;
         }
@@ -381,27 +382,27 @@
 
         /* Romantic Message Box */
         .message-box {
-            background: rgba(255, 255, 255, 0.74);
+            background: rgba(243, 244, 246, 0.82);
             padding: 22px 20px;
             border-radius: 20px;
             margin: 20px 0;
-            border-left: 5px solid #4b5563;
+            border-left: 5px solid #374151;
             text-align: left;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
             overflow-wrap: break-word;
         }
 
         .message-box p {
             font-size: clamp(0.88rem, 3.6vw, 0.96rem);
             line-height: 1.78;
-            color: #2f343a;
+            color: #1f2937;
             margin-bottom: 12px;
         }
 
         .message-box p:last-child {
             margin-bottom: 0;
             font-weight: 600;
-            color: #1f2937;
+            color: #111827;
             text-align: right;
             font-size: clamp(0.92rem, 3.8vw, 1.05rem);
         }
@@ -410,8 +411,9 @@
         .cake-section {
             margin-top: 20px;
             padding: 20px 16px;
-            background: rgba(255, 255, 255, 0.54);
+            background: rgba(243, 244, 246, 0.68);
             border-radius: 20px;
+            border: 1px solid rgba(156, 163, 175, 0.4);
         }
 
         .cake-emoji {
@@ -430,7 +432,7 @@
         #cake-text {
             font-size: clamp(0.84rem, 3.5vw, 0.92rem);
             margin-top: 8px;
-            color: #4b5563;
+            color: #374151;
             line-height: 1.5;
         }
 
@@ -457,10 +459,10 @@
         .hug-kiss-section {
             margin-top: 20px;
             padding: 22px 16px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(229, 231, 235, 0.78));
+            background: linear-gradient(135deg, rgba(243, 244, 246, 0.8), rgba(209, 213, 219, 0.85));
             border-radius: 22px;
-            border: 1.5px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 10px 25px rgba(55, 65, 81, 0.1);
+            border: 1.5px solid rgba(156, 163, 175, 0.6);
+            box-shadow: 0 10px 25px rgba(55, 65, 81, 0.12);
         }
 
         .hug-kiss-section h3 {
@@ -472,7 +474,7 @@
 
         .hug-kiss-section > p {
             font-size: clamp(0.82rem, 3.4vw, 0.9rem);
-            color: #4b5563;
+            color: #374151;
             margin-bottom: 14px;
             line-height: 1.5;
         }
@@ -499,9 +501,9 @@
             display: none;
             margin-top: 16px;
             padding: 16px 14px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(243, 244, 246, 0.94);
             border-radius: 16px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #9ca3af;
             animation: fadeIn 0.45s ease;
         }
 
@@ -533,8 +535,8 @@
             padding: 10px 13px;
             border-radius: 12px;
             border: 1.5px solid #cbd5e1;
-            background: #f9fafb;
-            color: #2f343a;
+            background: #e5e7eb;
+            color: #1f2937;
             font-size: clamp(0.8rem, 3.3vw, 0.86rem);
             font-weight: 500;
             line-height: 1.4;
@@ -544,17 +546,17 @@
         }
 
         .sms-option-btn.active {
-            background: #e5e7eb;
+            background: #d1d5db;
             border-color: #374151;
             color: #111827;
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(55, 65, 81, 0.12);
+            box-shadow: 0 4px 12px rgba(55, 65, 81, 0.14);
         }
 
         .selected-sms-preview {
             font-size: 0.76rem;
-            color: #374151;
-            background: rgba(229, 231, 235, 0.8);
+            color: #1f2937;
+            background: rgba(209, 213, 219, 0.85);
             padding: 8px 12px;
             border-radius: 10px;
             margin-bottom: 14px;
@@ -584,8 +586,13 @@
                 padding: 14px 10px;
             }
 
+            #intro-screen {
+                max-width: 100%;
+                padding: 28px 16px;
+            }
+
             #main-content {
-                padding: 24px 16px;
+                padding: 24px 14px;
                 border-radius: 24px;
             }
 
@@ -799,7 +806,7 @@
                 </p>
 
                 <div class="sms-options-label">Pick a message to send me on WhatsApp:</div>
-                <div class="sms-options-list" id="sms-options-list">
+                <div class="sms-options-list">
                     <button type="button" class="sms-option-btn active" onclick="selectWhatsAppMessage(this, 'Thank you Janu, I loved the surprise! ❤️')">
                         1. "Thank you Janu, I loved the surprise! ❤️"
                     </button>
