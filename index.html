@@ -24,12 +24,12 @@
         body {
             min-height: 100vh;
             min-height: 100dvh;
-            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #f8cdda 100%);
+            background: linear-gradient(135deg, #e5e7eb 0%, #cfd4dc 50%, #bcc2cc 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 16px 12px;
-            color: #4a2c35;
+            color: #2f343a;
             position: relative;
         }
 
@@ -51,7 +51,7 @@
         .heart {
             position: absolute;
             bottom: -28px;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
             font-size: 20px;
             will-change: transform, opacity;
             animation: floatUp linear forwards;
@@ -66,13 +66,13 @@
         #intro-screen {
             text-align: center;
             z-index: 10;
-            background: rgba(255, 255, 255, 0.38);
+            background: rgba(255, 255, 255, 0.45);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             padding: 36px 24px;
             border-radius: 28px;
-            border: 2px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 15px 35px rgba(214, 104, 128, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 15px 35px rgba(55, 65, 81, 0.16);
             width: 100%;
             max-width: 400px;
             transition: all 0.6s ease;
@@ -100,13 +100,13 @@
         #intro-screen h2 {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.3rem, 9vw, 2.9rem);
-            color: #b73253;
+            color: #374151;
             margin-top: 12px;
         }
 
         #intro-screen p {
             font-size: clamp(0.88rem, 3.6vw, 0.96rem);
-            color: #6d3b47;
+            color: #4b5563;
             margin-top: 8px;
             line-height: 1.5;
         }
@@ -118,12 +118,12 @@
             width: 100%;
             max-width: 780px;
             margin: 10px auto 24px auto;
-            background: rgba(255, 255, 255, 0.48);
+            background: rgba(255, 255, 255, 0.52);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-radius: 28px;
-            border: 2px solid rgba(255, 255, 255, 0.78);
-            box-shadow: 0 20px 50px rgba(183, 50, 83, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 50px rgba(55, 65, 81, 0.16);
             padding: 32px 24px;
             text-align: center;
             animation: fadeIn 0.9s ease forwards;
@@ -137,7 +137,7 @@
         .title {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.5rem, 10vw, 3.6rem);
-            color: #b73253;
+            color: #1f2937;
             text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.85);
             line-height: 1.18;
         }
@@ -145,7 +145,7 @@
         .subtitle {
             font-size: clamp(0.76rem, 3vw, 0.95rem);
             font-weight: 600;
-            color: #8c2d46;
+            color: #4b5563;
             letter-spacing: 0.8px;
             margin: 6px 0 12px 0;
             text-transform: uppercase;
@@ -153,15 +153,15 @@
 
         .tap-hint {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.78);
-            color: #b73253;
+            background: rgba(255, 255, 255, 0.82);
+            color: #374151;
             font-size: clamp(0.76rem, 3.2vw, 0.85rem);
             font-weight: 600;
             padding: 6px 16px;
             border-radius: 20px;
             margin-bottom: 18px;
-            border: 1px solid rgba(214, 90, 120, 0.25);
-            box-shadow: 0 3px 10px rgba(183, 50, 83, 0.12);
+            border: 1px solid rgba(107, 114, 128, 0.25);
+            box-shadow: 0 3px 10px rgba(55, 65, 81, 0.08);
         }
 
         /* 3D Flip Photo Gallery */
@@ -236,7 +236,7 @@
         .photo-caption {
             font-family: 'Great Vibes', cursive;
             font-size: 1.35rem;
-            color: #b73253;
+            color: #374151;
             margin-top: 4px;
             line-height: 1.1;
         }
@@ -244,13 +244,13 @@
         .card-flip-note {
             font-size: 0.7rem;
             font-weight: 500;
-            color: #9e475d;
+            color: #6b7280;
             margin-top: 2px;
         }
 
         .photo-back {
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe3ec 100%);
-            border: 2px solid #f7a8b8;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px solid #cbd5e1;
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
             padding: 18px 14px;
@@ -269,13 +269,13 @@
         .photo-back p {
             font-size: 0.88rem;
             line-height: 1.6;
-            color: #5c2735;
+            color: #1f2937;
             font-weight: 500;
         }
 
         .photo-back span {
             font-size: 0.74rem;
-            color: #b73253;
+            color: #4b5563;
             margin-top: 12px;
             opacity: 0.85;
             font-weight: 500;
@@ -285,13 +285,13 @@
         .section-heading {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2rem, 8vw, 2.4rem);
-            color: #b73253;
+            color: #1f2937;
             margin: 6px 0 4px 0;
         }
 
         .section-subhint {
             font-size: 0.78rem;
-            color: #7d3f50;
+            color: #4b5563;
             margin-bottom: 14px;
         }
 
@@ -338,11 +338,11 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 8px 20px rgba(183, 50, 83, 0.12);
+            box-shadow: 0 8px 20px rgba(55, 65, 81, 0.1);
         }
 
         .mini-front {
-            background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,228,236,0.92));
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(229,231,235,0.92));
             border: 1.5px solid rgba(255, 255, 255, 0.92);
             transform: rotateY(0deg);
             -webkit-transform: rotateY(0deg);
@@ -356,19 +356,19 @@
 
         .mini-front h4 {
             font-size: 0.95rem;
-            color: #b73253;
+            color: #1f2937;
             font-weight: 600;
         }
 
         .mini-front small {
             font-size: 0.74rem;
-            color: #8c4a5b;
+            color: #6b7280;
             margin-top: 4px;
             font-weight: 500;
         }
 
         .mini-back {
-            background: linear-gradient(135deg, #d65a78, #b73253);
+            background: linear-gradient(135deg, #4b5563, #1f2937);
             color: #fff;
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
@@ -381,11 +381,11 @@
 
         /* Romantic Message Box */
         .message-box {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.74);
             padding: 22px 20px;
             border-radius: 20px;
             margin: 20px 0;
-            border-left: 5px solid #d65a78;
+            border-left: 5px solid #4b5563;
             text-align: left;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             overflow-wrap: break-word;
@@ -394,14 +394,14 @@
         .message-box p {
             font-size: clamp(0.88rem, 3.6vw, 0.96rem);
             line-height: 1.78;
-            color: #4a2c35;
+            color: #2f343a;
             margin-bottom: 12px;
         }
 
         .message-box p:last-child {
             margin-bottom: 0;
             font-weight: 600;
-            color: #b73253;
+            color: #1f2937;
             text-align: right;
             font-size: clamp(0.92rem, 3.8vw, 1.05rem);
         }
@@ -410,7 +410,7 @@
         .cake-section {
             margin-top: 20px;
             padding: 20px 16px;
-            background: rgba(255, 255, 255, 0.48);
+            background: rgba(255, 255, 255, 0.54);
             border-radius: 20px;
         }
 
@@ -430,7 +430,7 @@
         #cake-text {
             font-size: clamp(0.84rem, 3.5vw, 0.92rem);
             margin-top: 8px;
-            color: #6d3b47;
+            color: #4b5563;
             line-height: 1.5;
         }
 
@@ -439,12 +439,12 @@
             padding: 12px 26px;
             border: none;
             border-radius: 50px;
-            background: linear-gradient(45deg, #d65a78, #b73253);
+            background: linear-gradient(45deg, #4b5563, #1f2937);
             color: white;
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(183, 50, 83, 0.35);
+            box-shadow: 0 8px 20px rgba(31, 41, 55, 0.28);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             touch-action: manipulation;
         }
@@ -457,22 +457,22 @@
         .hug-kiss-section {
             margin-top: 20px;
             padding: 22px 16px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 224, 234, 0.72));
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(229, 231, 235, 0.78));
             border-radius: 22px;
             border: 1.5px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 10px 25px rgba(183, 50, 83, 0.12);
+            box-shadow: 0 10px 25px rgba(55, 65, 81, 0.1);
         }
 
         .hug-kiss-section h3 {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(1.9rem, 7.5vw, 2.3rem);
-            color: #b73253;
+            color: #1f2937;
             margin-bottom: 6px;
         }
 
         .hug-kiss-section > p {
             font-size: clamp(0.82rem, 3.4vw, 0.9rem);
-            color: #6d3b47;
+            color: #4b5563;
             margin-bottom: 14px;
             line-height: 1.5;
         }
@@ -481,12 +481,12 @@
             padding: 13px 26px;
             border: none;
             border-radius: 50px;
-            background: linear-gradient(45deg, #e05279, #a82246);
+            background: linear-gradient(45deg, #374151, #111827);
             color: #fff;
             font-size: clamp(0.9rem, 3.6vw, 1rem);
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 10px 22px rgba(168, 34, 70, 0.32);
+            box-shadow: 0 10px 22px rgba(17, 24, 39, 0.28);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             touch-action: manipulation;
         }
@@ -499,15 +499,15 @@
             display: none;
             margin-top: 16px;
             padding: 16px 14px;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 16px;
-            border: 1px solid #f5b3c4;
+            border: 1px solid #cbd5e1;
             animation: fadeIn 0.45s ease;
         }
 
         .hug-reply-box > p {
             font-size: clamp(0.84rem, 3.5vw, 0.92rem);
-            color: #572332;
+            color: #1f2937;
             font-weight: 500;
             line-height: 1.55;
             margin-bottom: 12px;
@@ -516,7 +516,7 @@
         .sms-options-label {
             font-size: 0.78rem;
             font-weight: 600;
-            color: #8c2d46;
+            color: #374151;
             margin-bottom: 8px;
         }
 
@@ -532,9 +532,9 @@
             text-align: left;
             padding: 10px 13px;
             border-radius: 12px;
-            border: 1.5px solid #f2b6c6;
-            background: #fff8fa;
-            color: #5c2735;
+            border: 1.5px solid #cbd5e1;
+            background: #f9fafb;
+            color: #2f343a;
             font-size: clamp(0.8rem, 3.3vw, 0.86rem);
             font-weight: 500;
             line-height: 1.4;
@@ -544,17 +544,17 @@
         }
 
         .sms-option-btn.active {
-            background: #ffe3ec;
-            border-color: #c83e63;
-            color: #9e1e42;
+            background: #e5e7eb;
+            border-color: #374151;
+            color: #111827;
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(200, 62, 99, 0.14);
+            box-shadow: 0 4px 12px rgba(55, 65, 81, 0.12);
         }
 
         .selected-sms-preview {
             font-size: 0.76rem;
-            color: #6d3b47;
-            background: rgba(255, 232, 240, 0.75);
+            color: #374151;
+            background: rgba(229, 231, 235, 0.8);
             padding: 8px 12px;
             border-radius: 10px;
             margin-bottom: 14px;
@@ -842,7 +842,7 @@
                 particleCount: window.innerWidth < 600 ? 15 : 22,
                 spread: 45,
                 origin: { y: 0.78 },
-                colors: ['#ff69b4', '#ffd700', '#ffffff']
+                colors: ['#9ca3af', '#e5e7eb', '#ffd700', '#ffffff']
             });
         }
 
@@ -871,7 +871,7 @@
                     particleCount: window.innerWidth < 600 ? 18 : 28,
                     spread: 55,
                     origin: { y: 0.55 },
-                    colors: ['#ff69b4', '#ffd700', '#ffffff']
+                    colors: ['#9ca3af', '#e5e7eb', '#ffd700', '#ffffff']
                 });
             }
         }
@@ -902,7 +902,7 @@
                 particleCount: window.innerWidth < 600 ? 75 : 115,
                 spread: 80,
                 origin: { y: 0.72 },
-                colors: ['#ff4d79', '#ff9ebb', '#ffd700', '#ffffff', '#b73253']
+                colors: ['#6b7280', '#d1d5db', '#ffd700', '#ffffff', '#1f2937']
             });
 
             const replyBox = document.getElementById('hug-reply-box');
@@ -951,7 +951,7 @@
                 particleCount: window.innerWidth < 600 ? 65 : 100,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#ff69b4', '#ffb6c1', '#ffd700', '#ffffff', '#b73253']
+                colors: ['#9ca3af', '#d1d5db', '#ffd700', '#ffffff', '#374151']
             });
         }
 
